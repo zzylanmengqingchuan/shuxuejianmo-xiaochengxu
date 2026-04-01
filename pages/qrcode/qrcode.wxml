@@ -1,0 +1,8 @@
+<view class="page">
+  <view class="poster">
+    <text class="title">数学建模 ima 知识库</text>
+    <text class="desc">长按识别二维码即可进入，后续资料会持续更新。</text>
+    <image class="image" src="{{qrCodeImage}}" mode="widthFix" show-menu-by-longpress />
+    <text class="tip">如果需要转发，也可以直接使用右上角分享。</text>
+  </view>
+</view>

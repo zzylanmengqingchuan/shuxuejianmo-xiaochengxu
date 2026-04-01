@@ -1,0 +1,54 @@
+<view class="page-shell">
+  <scroll-view class="page-scroll" scroll-y enhanced show-scrollbar="false">
+    <view class="page-body">
+      <view class="hero-card">
+        <text class="hero-kicker">我的</text>
+        <text class="hero-title">个人介绍</text>
+        <text class="hero-subtitle">这页只保留一段简洁介绍，再放我整理过的文章入口，结构会更轻一些。</text>
+      </view>
+
+      <view class="section-card">
+        <view class="section-header">
+          <text class="section-title">关于我</text>
+          <text class="section-desc">一段简短说明，方便大家快速了解我做这个知识库的背景。</text>
+        </view>
+
+        <view class="intro-list">
+          <view class="intro-item" wx:for="{{introParagraphs}}" wx:key="*this">
+            <text class="intro-text">{{item}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="section-card">
+        <view class="section-header">
+          <text class="section-title">我的文章</text>
+          <text class="section-desc">点进去可以看文章正文。后面你把自己的文章继续加到文章目录里，这里会自动显示。</text>
+        </view>
+
+        <view class="article-list">
+          <view class="article-card" wx:for="{{articleList}}" wx:key="id" data-id="{{item.id}}" bindtap="openArticle">
+            <view class="article-top">
+              <text class="article-title">{{item.title}}</text>
+              <text class="article-date">{{item.updatedAt}}</text>
+            </view>
+            <text class="article-desc">{{item.summary}}</text>
+            <text class="article-link">查看正文</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="tabbar">
+    <view class="tabbar-item" bindtap="goHome">
+      <text class="tabbar-text">首页</text>
+    </view>
+    <view class="tabbar-item" bindtap="goToSoftware">
+      <text class="tabbar-text">软件和资料</text>
+    </view>
+    <view class="tabbar-item tabbar-item-active">
+      <text class="tabbar-text tabbar-text-active">我的</text>
+    </view>
+  </view>
+</view>

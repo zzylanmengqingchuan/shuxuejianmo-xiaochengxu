@@ -1,0 +1,98 @@
+<view class="page-shell">
+  <scroll-view class="page-scroll" scroll-y enhanced show-scrollbar="false">
+    <view class="page-body">
+      <view class="hero-card">
+        <text class="hero-kicker">资料总览</text>
+        <text class="hero-title">先加入 ima 知识库</text>
+        <text class="hero-subtitle">把常用软件、算法资料、论文模板和比赛经验先收进一个入口，后面查资料会快很多。</text>
+        <view class="hero-actions">
+          <button class="hero-primary" bindtap="previewQrCode">查看二维码</button>
+          <button class="hero-secondary" bindtap="goToSoftware">看软件和资料</button>
+        </view>
+      </view>
+
+      <view class="section-card section-card-accent">
+        <view class="section-header">
+          <text class="section-title">为什么先看知识库</text>
+          <text class="section-desc">你真正高频会反复用到的，不是单条资讯，而是能长期复用的软件、算法模板、论文范例和经验总结。</text>
+        </view>
+
+        <view class="focus-list">
+          <view class="focus-item" wx:for="{{focusList}}" wx:key="*this">
+            <text class="focus-index">0{{index + 1}}</text>
+            <text class="focus-text">{{item}}</text>
+          </view>
+        </view>
+
+        <view class="qr-panel">
+          <view class="qr-copy">
+            <text class="qr-title">扫码加入我的 ima 知识库</text>
+            <text class="qr-desc">点开查看大图后，长按识别即可进入。后续新增资料和整理内容，也会优先更新在知识库里。</text>
+          </view>
+          <image
+            class="qr-image"
+            src="{{qrCodeImage}}"
+            mode="widthFix"
+            show-menu-by-longpress
+            binderror="handleQrCodeError"
+            bindtap="previewQrCode"
+          />
+          <view class="qr-actions">
+            <button class="primary-btn" bindtap="previewQrCode">打开二维码</button>
+            <button class="ghost-btn" open-type="share">转发给朋友</button>
+          </view>
+        </view>
+      </view>
+
+      <view class="section-card">
+        <view class="section-header">
+          <text class="section-title">软件和资料优先看这些</text>
+          <text class="section-desc">常用内容我已经尽量提到前面，先看 MATLAB、算法包和论文资料，再看其他补充软件。</text>
+        </view>
+
+        <view class="resource-preview">
+          <view class="preview-item" wx:for="{{featuredResources}}" wx:key="title">
+            <view class="preview-top">
+              <text class="preview-title">{{item.title}}</text>
+              <text class="preview-tag">{{item.label}}</text>
+            </view>
+          </view>
+        </view>
+
+        <button class="section-link" bindtap="goToSoftware">进入软件和资料页</button>
+      </view>
+
+      <view class="section-card section-card-muted">
+        <view class="section-header">
+          <text class="section-title">常见数学建模竞赛</text>
+          <text class="section-desc">比赛信息放在后面看，避免一上来就被低频内容打断。国赛、美赛和常见地方赛我都整理在这里。</text>
+        </view>
+
+        <view class="contest-list">
+          <view class="contest-item" wx:for="{{contestList}}" wx:key="title">
+            <view class="contest-mark"></view>
+            <view class="contest-main">
+              <view class="contest-top">
+                <text class="contest-title">{{item.title}}</text>
+                <text class="contest-tag">{{item.tag}}</text>
+              </view>
+              <text class="contest-subtitle">{{item.subtitle}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="tabbar">
+    <view class="tabbar-item tabbar-item-active">
+      <text class="tabbar-text tabbar-text-active">首页</text>
+    </view>
+    <view class="tabbar-item" bindtap="goToSoftware">
+      <text class="tabbar-text">软件和资料</text>
+    </view>
+    <view class="tabbar-item" bindtap="goToProfile">
+      <text class="tabbar-text">我的</text>
+    </view>
+  </view>
+</view>

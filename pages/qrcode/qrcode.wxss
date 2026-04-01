@@ -1,0 +1,51 @@
+page {
+  height: 100vh;
+  background: #101111;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 36rpx 28rpx 48rpx;
+  box-sizing: border-box;
+}
+
+.poster {
+  padding: 34rpx 28rpx 40rpx;
+  border-radius: 28rpx;
+  background: linear-gradient(180deg, #1b1e1d 0%, #111313 100%);
+  box-shadow: 0 20rpx 44rpx rgba(0, 0, 0, 0.28);
+}
+
+.title {
+  display: block;
+  text-align: center;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #f4f6f5;
+}
+
+.desc {
+  display: block;
+  margin-top: 18rpx;
+  text-align: center;
+  font-size: 26rpx;
+  line-height: 1.7;
+  color: #b8c0bc;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  margin-top: 28rpx;
+  border-radius: 24rpx;
+  background: #ffffff;
+}
+
+.tip {
+  display: block;
+  margin-top: 24rpx;
+  text-align: center;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: #8f9894;
+}

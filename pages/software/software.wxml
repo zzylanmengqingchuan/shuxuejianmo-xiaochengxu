@@ -1,0 +1,91 @@
+<view class="page-shell">
+  <scroll-view class="page-scroll" scroll-y enhanced show-scrollbar="false">
+    <view class="page-body">
+      <view class="hero-card">
+        <text class="hero-kicker">软件与资料</text>
+        <text class="hero-title">软件和资料</text>
+        <text class="hero-subtitle">常用的内容尽量往前放。先看 MATLAB、算法资料包和论文资料，再按需要补其他软件。</text>
+      </view>
+
+      <view class="priority-strip">
+        <text class="priority-label">优先顺序</text>
+        <text class="priority-text">MATLAB → 算法程序包 → Python 算法资料 → 数模论文 → 其他软件和工具</text>
+      </view>
+
+      <view class="section-card">
+        <view class="section-header">
+          <text class="section-title">高频资料置顶</text>
+          <text class="section-desc">这些内容最容易被反复打开，我把它们放在最前面，尽量减少用户寻找成本。</text>
+        </view>
+
+        <view class="resource-list">
+          <view class="resource-card resource-card-featured" wx:for="{{featuredResources}}" wx:key="title">
+            <view class="resource-top">
+              <text class="resource-title">{{item.title}}</text>
+              <text class="resource-tag">{{item.tag}}</text>
+            </view>
+            <text class="resource-desc">{{item.desc}}</text>
+            <view class="resource-meta">
+              <text class="resource-code">提取码 {{item.code}}</text>
+              <button class="copy-btn" data-title="{{item.title}}" data-link="{{item.link}}" data-code="{{item.code}}" bindtap="copyResource">复制网盘信息</button>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="section-card">
+        <view class="section-header">
+          <text class="section-title">软件安装包</text>
+          <text class="section-desc">把使用频率相对次一级的软件放在这里，按实际场景补充即可，不会影响你先找高频资料。</text>
+        </view>
+
+        <view class="resource-list">
+          <view class="resource-card" wx:for="{{softwareResources}}" wx:key="title">
+            <view class="resource-top">
+              <text class="resource-title">{{item.title}}</text>
+              <text class="resource-tag resource-tag-warm">{{item.tag}}</text>
+            </view>
+            <text class="resource-desc">{{item.desc}}</text>
+            <view class="resource-meta">
+              <text class="resource-code">提取码 {{item.code}}</text>
+              <button class="copy-btn copy-btn-alt" data-title="{{item.title}}" data-link="{{item.link}}" data-code="{{item.code}}" bindtap="copyResource">复制网盘信息</button>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="section-card">
+        <view class="section-header">
+          <text class="section-title">补充资料</text>
+          <text class="section-desc">书籍和系统化学习资料放在这里，适合赛前打基础或赛后查漏补缺。</text>
+        </view>
+
+        <view class="resource-list">
+          <view class="resource-card resource-card-study" wx:for="{{studyResources}}" wx:key="title">
+            <view class="resource-top">
+              <text class="resource-title">{{item.title}}</text>
+              <text class="resource-tag resource-tag-green">{{item.tag}}</text>
+            </view>
+            <text class="resource-desc">{{item.desc}}</text>
+            <view class="resource-meta">
+              <text class="resource-code">提取码 {{item.code}}</text>
+              <button class="copy-btn copy-btn-green" data-title="{{item.title}}" data-link="{{item.link}}" data-code="{{item.code}}" bindtap="copyResource">复制网盘信息</button>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="tabbar">
+    <view class="tabbar-item" bindtap="goHome">
+      <text class="tabbar-text">首页</text>
+    </view>
+    <view class="tabbar-item tabbar-item-active">
+      <text class="tabbar-text tabbar-text-active">软件和资料</text>
+    </view>
+    <view class="tabbar-item" bindtap="goProfile">
+      <text class="tabbar-text">我的</text>
+    </view>
+  </view>
+</view>

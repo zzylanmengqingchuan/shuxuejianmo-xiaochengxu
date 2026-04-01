@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "加入知识库",
+  "navigationBarBackgroundColor": "#101111",
+  "navigationBarTextStyle": "white",
+  "enableShareAppMessage": true,
+  "enableShareTimeline": true,
+  "usingComponents": {
+  }
+}

@@ -1,0 +1,18 @@
+<view class="page">
+  <block wx:if="{{article}}">
+    <view class="article-card">
+      <text class="article-title">{{article.title}}</text>
+      <text class="article-date">{{article.updatedAt}}</text>
+      <view class="article-body">
+        <text class="article-paragraph" wx:for="{{article.content}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="empty-card">
+      <text class="empty-title">文章未找到</text>
+      <text class="empty-desc">请检查文章 id 是否正确，或者确认文章已经添加到内容目录里。</text>
+    </view>
+  </block>
+</view>

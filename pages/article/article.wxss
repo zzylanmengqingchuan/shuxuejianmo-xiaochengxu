@@ -1,0 +1,48 @@
+page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0b1015 0%, #10161d 42%, #0c1117 100%);
+  color: #e8ecef;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 28rpx 24rpx 40rpx;
+  box-sizing: border-box;
+}
+
+.article-card,
+.empty-card {
+  padding: 30rpx 28rpx;
+  border-radius: 16rpx;
+  border: 1rpx solid rgba(196, 207, 217, 0.1);
+  background: rgba(16, 22, 29, 0.9);
+  box-shadow: 0 10rpx 34rpx rgba(0, 0, 0, 0.18);
+}
+
+.article-title,
+.empty-title {
+  display: block;
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #eef3f6;
+}
+
+.article-date {
+  display: block;
+  margin-top: 14rpx;
+  font-size: 24rpx;
+  color: #d7a95b;
+}
+
+.article-body {
+  margin-top: 24rpx;
+}
+
+.article-paragraph,
+.empty-desc {
+  display: block;
+  margin-top: 18rpx;
+  font-size: 28rpx;
+  line-height: 1.9;
+  color: #d3dbe0;
+}
